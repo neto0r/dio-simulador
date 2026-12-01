@@ -1,6 +1,6 @@
 # Simulando um Ataque de Brute Force
 
-Antes de fazer qualquer etapa de enumeração rodei um scan com o nmap para conferir as redes abertas, como tinha mais de uma, primeiro descobri o ipv4 do meu alvo, que no caso é o Metasploitable que instalei na minha maquina virtual, depois de acessar o sistema rodei o comando "ip a" resultando no endereço de IP 192.168.56.103, que será o foco dos ataques aqui nesse simulador.
+Antes de fazer qualquer etapa de enumeração rodei um scan com o nmap para conferir as redes abertas, como tinha mais de uma, primeiro descobri o ipv4 do meu alvo, que no caso é o Metasploitable que instalei na minha maquina virtual, depois de acessar o sistema rodei o comando **"ip a"** resultando no endereço de IP 192.168.56.103, que será o foco dos ataques aqui nesse simulador.
 
 
 1. Primeira Etapa - NMAP
@@ -46,3 +46,19 @@ Antes de fazer qualquer etapa de enumeração rodei um scan com o nmap para conf
         exatamente a validação necessaria para acessar a pagina do dvwa.
 
 4. Quarta etapa - SMB | Password Spraying
+
+    Na quarta etapa foi feita em um dia diferente então o IP alvo mudou, mas começamos com uma enumeração dos usuarios encontrados no nosso alvo com o comando **"enum4linux -a 192.168.56.102 | tee enum4_output.txt"**, dentre as informações que saem como resultado fica uma lista de usuarios. Como a técnica do password praying consiste em testar poucas senhas para varios usuários, para dificultar que o sistema de algum alerta, criei uma wordlist com todos os usuarios encontrados "smb_users.txt" e testei com nossa worlist de senhas já criada "pass.txt".
+
+    Comando utilizado:
+
+        medusa -h 192.168.56.103 -U smb_users.txt -P pass.txt -M smbnt -t 2 -T 50
+
+    Resultado obtido:
+
+        ACCOUNT FOUND: User: msfadmin Password: msfadmin
+
+
+    Encontrado o login e senha, foi testado a autenticação no sistema usando o comando **"smbclient -L //192.168.56.102 -U msfadmin"** depois de pedir a senha foi possivel acessar o sistema com sucesso.
+
+
+## **CONCLUSÂO**
