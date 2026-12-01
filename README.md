@@ -62,3 +62,13 @@ Antes de fazer qualquer etapa de enumeração rodei um scan com o nmap para conf
 
 
 ## **CONCLUSÂO**
+
+        As técnicas aplicadas só foram possiveis pois os sistemas alvos foram propositalmente autenticados com senhas fracas, em um sistema real mesmo sendo possivel visualizar as portas abertas com uma senha forte e muito improvavel que alguma ferramenta comum consiga ter acesso ao sistema assim.
+
+        Talvez uma exploração usando diferentes parametros e ferramentas, para obter algumas informações extras facilitariam o trabalho de um atacante.
+
+        Ao rodar a medusa contra a dvwa, também percebi que nem toda ferramenta e certeira já que meu resultado saiu diferente do esperado e foi necessario usar outra ferramenta a hydra para confirmar manualmente a autenticação no formulario http.
+
+        Depois de aprender mais sobre as técnicas de como são criadas algumas wordlists, dobrei minha atenção na criação de senhas, e é sempre bom não sair clicando em qualquer link que receber, nos dias de hoje com o acesso a tecnologia muito facil até mesmo as redes sociais são alvos, por exemplo um instagram aberto qualquer um pode baixar sua foto e criar um novo perfil se passando por você.
+
+        
